@@ -3,38 +3,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
   --surface: #ffffff;
-  --surface-subtle: #fafafa;
-  --surface-elevated: #f4f5f7;
+  --surface-canvas: #f8fafc;
+  --surface-subtle: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.78);
   --ink: #0a0a0a;
-  --ink-secondary: #374151;
+  --ink-secondary: #334155;
   --ink-muted: #64748b;
-  --hairline: #e5e5e5;
-  --hairline-strong: #cbd5e1;
+  --hairline: rgba(15, 23, 42, 0.08);
+  --hairline-strong: rgba(15, 23, 42, 0.16);
   --accent: #0f172a;
   --accent-slate: #2c3e50;
+  --accent-soft: rgba(15, 23, 42, 0.05);
   --accent-ink: #ffffff;
-  --grid-dot: rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 20px 40px -12px rgba(15, 23, 42, 0.12);
+  --shadow-nav: 0 4px 20px -2px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --hero-glow-1: rgba(148, 163, 184, 0.18);
+  --hero-glow-2: rgba(44, 62, 80, 0.07);
 }
 
 .dark {
-  --surface: #0a0b0d;
-  --surface-subtle: #111317;
-  --surface-elevated: #171a21;
-  --ink: #f5f6f8;
+  --surface: #090b0f;
+  --surface-canvas: #0d1016;
+  --surface-subtle: #151923;
+  --surface-card: #11151d;
+  --surface-glass: rgba(13, 16, 22, 0.76);
+  --ink: #f8fafc;
   --ink-secondary: #cbd5e1;
-  --ink-muted: #8b95a5;
-  --hairline: #232730;
-  --hairline-strong: #374151;
-  --accent: #e2e8f0;
+  --ink-muted: #8b98ab;
+  --hairline: rgba(226, 232, 240, 0.09);
+  --hairline-strong: rgba(226, 232, 240, 0.18);
+  --accent: #f1f5f9;
   --accent-slate: #94a3b8;
-  --accent-ink: #0a0b0d;
-  --grid-dot: rgba(226, 232, 240, 0.05);
+  --accent-soft: rgba(226, 232, 240, 0.06);
+  --accent-ink: #090b0f;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.45), 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  --shadow-nav: 0 8px 28px -4px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --hero-glow-1: rgba(100, 116, 139, 0.14);
+  --hero-glow-2: rgba(51, 65, 85, 0.12);
 }
 
 @layer base {
@@ -58,7 +75,14 @@
     margin: 0;
     background-color: var(--surface);
     color: var(--ink);
-    transition: background-color 180ms ease, color 180ms ease;
+    transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 
   ::selection {
@@ -72,9 +96,66 @@
   }
 }
 
-.arch-grid-bg {
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Subtle Architectural Studio Lighting Backdrop */
+.hero-backdrop {
+  position: relative;
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(60% 55% at 82% 8%, var(--hero-glow-1) 0%, transparent 72%),
+    radial-gradient(45% 45% at 12% 24%, var(--hero-glow-2) 0%, transparent 70%);
+}
+
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+}
+
+/* Sculpted Elevated Card */
+.elevated-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card), var(--card-inset);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.elevated-card:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-card-hover), var(--card-inset);
+}
+
+.elevated-card-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Smooth Scroll-Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .tabular-nums {
@@ -86,7 +167,7 @@
 }
 
 /* ==========================================================================
-   Print Stylesheet — Executive 1-to-2 Page Resume Output
+   Print Stylesheet — Clean 1-to-2 Page Executive Resume Export
    ========================================================================== */
 @media print {
   @page {
@@ -97,8 +178,9 @@
   :root,
   .dark {
     --surface: #ffffff !important;
-    --surface-subtle: #ffffff !important;
-    --surface-elevated: #f8fafc !important;
+    --surface-canvas: #ffffff !important;
+    --surface-subtle: #f8fafc !important;
+    --surface-card: #ffffff !important;
     --ink: #0a0a0a !important;
     --ink-secondary: #1f2937 !important;
     --ink-muted: #4b5563 !important;
@@ -114,6 +196,7 @@
     text-shadow: none !important;
     transition: none !important;
     animation: none !important;
+    transform: none !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -134,8 +217,18 @@
     display: block !important;
   }
 
-  .arch-grid-bg {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-backdrop {
     background-image: none !important;
+  }
+
+  .elevated-card {
+    border-radius: 4pt !important;
+    border-color: #d4d4d8 !important;
   }
 
   main {
@@ -178,7 +271,7 @@
   .print-metrics {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 0 !important;
+    gap: 8pt !important;
   }
 
   .print-pillars {

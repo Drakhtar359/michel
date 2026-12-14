@@ -18,68 +18,68 @@ export function Navbar({
   scrollProgress,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setMobileOpen(false);
-      }
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
     };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-[var(--hairline)] bg-[var(--surface)]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
+    <header
+      className={`no-print sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-[var(--hairline)] bg-[var(--surface-glass)] backdrop-blur-xl shadow-[var(--shadow-nav)]'
+          : 'border-b border-transparent bg-[var(--surface)]/70 backdrop-blur-md'
+      }`}
+    >
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
         {/* Brand Monogram */}
         <a
           href="#overview"
           className="group flex items-center gap-3 text-[var(--ink)] no-underline"
           aria-label="Michel Akl — Back to top"
         >
-          <span className="flex h-8 w-8 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] font-mono text-xs font-semibold tracking-wider text-[var(--surface)] transition-colors duration-200 group-hover:bg-[var(--accent-slate)] group-hover:border-[var(--accent-slate)] group-hover:text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F172A] to-[#2C3E50] font-mono text-xs font-semibold tracking-wider text-white shadow-sm transition-transform duration-300 ease-out group-hover:scale-[1.04] dark:from-[#E2E8F0] dark:to-[#94A3B8] dark:text-[#090B0F]">
             {PROFILE.monogram}
           </span>
           <div className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight text-[var(--ink)]">
+            <span className="font-[var(--font-display)] text-sm font-bold tracking-tight text-[var(--ink)]">
               {PROFILE.name}
             </span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              B.E. EE · PMP®
+            <span className="mt-1 font-mono text-[10px] tracking-[0.08em] text-[var(--ink-muted)]">
+              EE · PMP®
             </span>
           </div>
         </a>
 
-        {/* Desktop Anchor Navigation */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        {/* Desktop Floating Pill Navigation */}
+        <nav
+          className="hidden items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--surface-canvas)]/90 p-1 backdrop-blur-md lg:flex"
+          aria-label="Primary navigation"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative px-3 py-2 text-xs font-medium tracking-wide transition-colors duration-150 ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                   isActive
-                    ? 'text-[var(--ink)]'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink)] shadow-sm ring-1 ring-[var(--hairline)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                <span className="mr-1.5 font-mono text-[10px] opacity-60">
-                  {item.index}
-                </span>
                 {item.label}
-                <span
-                  className={`absolute inset-x-3 -bottom-[17px] h-[2px] transition-opacity duration-200 ${
-                    isActive
-                      ? 'bg-[var(--ink)] opacity-100'
-                      : 'bg-transparent opacity-0'
-                  }`}
-                />
               </a>
             );
           })}
@@ -92,7 +92,7 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--hairline)] bg-transparent text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--hairline-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] shadow-xs transition-all duration-200 hover:border-[var(--hairline-strong)] hover:text-[var(--ink)] active:scale-95"
           >
             {theme === 'light' ? (
               <Moon className="h-4 w-4" strokeWidth={1.75} />
@@ -104,9 +104,9 @@ export function Navbar({
           <button
             type="button"
             onClick={onDownloadPdf}
-            className="hidden cursor-pointer items-center gap-2 border border-[var(--hairline-strong)] bg-[var(--surface)] px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] sm:inline-flex"
+            className="hidden cursor-pointer items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-ink)] shadow-sm transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.98] sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <Download className="h-3.5 w-3.5" strokeWidth={2} />
             <span>Download CV (PDF)</span>
           </button>
 
@@ -115,7 +115,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--hairline)] text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] lg:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface-card)] text-[var(--ink)] transition-all duration-200 hover:border-[var(--hairline-strong)] active:scale-95 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.75} />
@@ -126,46 +126,50 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-[var(--hairline)] bg-[var(--surface)] px-6 py-4 lg:hidden">
-          <nav className="flex flex-col divide-y divide-[var(--hairline)]" aria-label="Mobile navigation">
+      {/* Smooth Mobile Drawer */}
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-out lg:hidden ${
+          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="mx-4 mb-4 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-card)] p-3 shadow-lg">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={handleNavClick}
-                  className={`flex items-center justify-between py-3 text-sm transition-colors ${
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? 'font-semibold text-[var(--ink)]'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                      ? 'bg-[var(--surface-subtle)] font-semibold text-[var(--ink)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-canvas)] hover:text-[var(--ink)]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                     {item.index}
                   </span>
                 </a>
               );
             })}
           </nav>
-          <div className="mt-4 border-t border-[var(--hairline)] pt-4">
+          <div className="mt-3 border-t border-[var(--hairline)] pt-3">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onDownloadPdf();
               }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--surface)] transition-colors hover:bg-[var(--accent-slate)] hover:border-[var(--accent-slate)]"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
             >
-              <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Download className="h-3.5 w-3.5" strokeWidth={2} />
               <span>Download CV (PDF)</span>
             </button>
           </div>
         </div>
-      )}
+      </div>
 
       {/* Smooth Scroll Progress Indicator */}
       <div
@@ -173,7 +177,7 @@ export function Navbar({
         aria-hidden="true"
       >
         <div
-          className="h-full bg-[var(--accent-slate)] transition-[width] duration-75 ease-out dark:bg-[var(--accent)]"
+          className="h-full bg-gradient-to-r from-[#2C3E50] via-[#0F172A] to-[#475569] transition-[width] duration-100 ease-out dark:from-[#64748B] dark:via-[#CBD5E1] dark:to-[#F8FAFC]"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
