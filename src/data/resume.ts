@@ -268,7 +268,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     index: '02',
-    title: 'ECS — Ballast Water Treatment Systems',
+    title: 'ECS - Ballast Water Treatment Systems',
     issuer: 'TECHCROSS',
     location: 'Busan, South Korea',
     issued: 'Sep 2024',

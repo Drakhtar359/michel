@@ -53,7 +53,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
     setError(null);
     setSubmitted(true);
-    onNotify('Inquiry prepared — ready for direct email dispatch');
+    onNotify('Inquiry prepared and ready for direct email dispatch');
   };
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(

@@ -1,4 +1,4 @@
-# Michel Akl — Online Resume & Technical Portfolio
+# Michel Akl | Online Resume & Technical Portfolio
 
 Minimalist, high-contrast personal website and interactive online resume for **Michel Akl**, Electrical Engineer and Project Management Professional (PMP)®.
 

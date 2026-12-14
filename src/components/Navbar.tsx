@@ -46,7 +46,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
         <a
           href="#overview"
           className="text-[13px] font-semibold tracking-[-0.015em] text-[var(--ink)] no-underline transition-opacity hover:opacity-75"
-          aria-label="Michel Akl — Back to top"
+          aria-label="Michel Akl, Back to top"
         >
           {PROFILE.name}
         </a>

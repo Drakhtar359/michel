@@ -7,7 +7,7 @@ export function Hero() {
 
   return (
     <section id="overview" className="scroll-mt-12 bg-[var(--surface)]">
-      {/* Full-Bleed Editorial Hero Band — Symmetrical Vertical Alignment */}
+      {/* Full-Bleed Editorial Hero Band with Symmetrical Vertical Alignment */}
       <div className="print-hero mx-auto max-w-[1120px] px-6 py-16 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Typography Column */}
@@ -81,7 +81,7 @@ export function Hero() {
             <div className="print-portrait overflow-hidden rounded-[24px] bg-[#d6dae8] dark:bg-[#1a1d26]">
               <img
                 src={PROFILE.portraitSrc}
-                alt="Michel Akl — Electrical Engineer and PMP-certified Project Leader"
+                alt="Michel Akl, Electrical Engineer and PMP-certified Project Leader"
                 width={1200}
                 height={1800}
                 loading="eager"
