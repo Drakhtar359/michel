@@ -70,11 +70,22 @@ export function ExperienceSection() {
                 <div className="space-y-6 lg:col-span-7">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                      Scope
+                      Description
                     </p>
-                    <p className="mt-2 text-base leading-[1.68] text-[var(--ink-strong)] sm:text-[17px]">
-                      {item.scope}
-                    </p>
+                    <ul className="mt-3 space-y-2.5">
+                      {item.description.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-3 text-base leading-[1.65] text-[var(--ink-strong)] sm:text-[17px]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink-muted)]"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div>

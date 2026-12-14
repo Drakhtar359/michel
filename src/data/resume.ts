@@ -12,7 +12,7 @@ export interface ExperienceItem {
   organization: string;
   region: string;
   category: string;
-  scope: string;
+  description: string[];
   execution: string;
   specs: string[];
 }
@@ -109,8 +109,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Mouawad Consulting',
     region: 'Maritime & Industrial Advisory',
     category: 'Project Leadership & Systems Integration',
-    scope:
-      'Managed multi-stakeholder technical projects, complex system integration, and regulatory compliance workflows.',
+    description: [
+      'Managed multi-stakeholder technical projects across engineering, vendor, and client teams.',
+      'Directed complex system integration workflows from technical feasibility through delivery.',
+      'Oversaw regulatory compliance workflows and classification society approval standards.',
+    ],
     execution:
       'Led end-to-end shipboard Ballast Water Treatment System (BWTS) retrofit engineering projects, overseeing 3D piping/electrical design, vendor coordination, class approvals, and onboard commissioning.',
     specs: [
@@ -129,8 +132,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Independent / Field Operations',
     region: 'Bulgaria & Lebanon',
     category: 'Electrical Distribution & Building Automation',
-    scope:
-      'Residential, commercial, and industrial electrical distribution, smart building automation, and technical systems delivery.',
+    description: [
+      'Residential, commercial, and industrial electrical distribution design and execution.',
+      'Smart building automation architectures and low-voltage system integration.',
+      'End-to-end technical systems delivery and field commissioning.',
+    ],
     execution:
       'Designed and executed distribution boards, structured lighting, CCTV security architectures, and Zigbee/Matter building automation systems.',
     specs: [
@@ -148,7 +154,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Internet of Trees (IOTree)',
     region: 'Embedded & IoT Systems',
     category: 'Hardware Prototyping',
-    scope: 'IoT hardware prototyping and API-driven automation.',
+    description: [
+      'IoT hardware prototyping and embedded system assembly.',
+      'API-driven automation workflows and device integration.',
+    ],
     execution:
       'Built and refined embedded automation systems using Arduino and Raspberry Pi architectures.',
     specs: [
