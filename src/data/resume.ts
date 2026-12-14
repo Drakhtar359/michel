@@ -221,17 +221,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
 export const EDUCATION: EducationItem[] = [
   {
     index: '01',
-    eyebrow: 'Undergraduate Engineering Degree',
+    eyebrow: 'Engineering Degree',
     displayStat: 'B.Eng.',
     degree: 'Bachelor of Engineering in Electrical Engineering',
     institution: 'Notre Dame University, Zouk Mosbeh',
-    meta: 'Instruction in English',
     detail:
       'Comprehensive engineering curriculum spanning power distribution systems, electrical machines, control architectures, electronics, and complex systems engineering.',
   },
   {
     index: '02',
-    eyebrow: 'Secondary Education · General Sciences',
+    eyebrow: 'Secondary Education',
     displayStat: 'GS',
     degree: 'GS Baccalaureate, General Sciences',
     institution: 'Mont La Salle, Ain Saadeh',
