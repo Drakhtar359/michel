@@ -89,15 +89,15 @@ export const METRICS: MetricItem[] = [
   },
   {
     index: '03',
-    stat: '5',
-    value: '5 Languages',
-    label: 'EN, FR, AR (Full Professional) · BG, IT (Beginner)',
+    stat: 'Global',
+    value: 'Multi-National Teams & Projects',
+    label: 'Cross-border engineering leadership & field execution',
   },
   {
     index: '04',
-    stat: 'EU · ME',
-    value: 'Multi-Region Delivery',
-    label: 'Europe & Middle East Field & Office Execution',
+    stat: '5',
+    value: '5 Languages',
+    label: 'EN, FR, AR (Full Professional) · BG, IT (Beginner)',
   },
 ];
 

@@ -24,7 +24,6 @@ function getInitialTheme(): Theme {
 export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [activeSection, setActiveSection] = useState<string>('overview');
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -45,15 +44,9 @@ export function App() {
   useEffect(() => {
     let rafId: number | null = null;
 
-    const updateScrollMetrics = () => {
+    const updateActiveSection = () => {
       const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      setScrollProgress(progress);
-
-      const threshold = 140;
+      const threshold = Math.min(220, window.innerHeight * 0.28);
       let current: string = NAV_ITEMS[0].id;
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
@@ -64,20 +57,23 @@ export function App() {
           }
         }
       }
-      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+      if (
+        window.innerHeight + scrollTop >=
+        document.documentElement.scrollHeight - 24
+      ) {
         current = NAV_ITEMS[NAV_ITEMS.length - 1].id;
       }
-      setActiveSection(current);
+      setActiveSection((prev) => (prev === current ? prev : current));
       rafId = null;
     };
 
     const handleScroll = () => {
       if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateScrollMetrics);
+        rafId = window.requestAnimationFrame(updateActiveSection);
       }
     };
 
-    updateScrollMetrics();
+    updateActiveSection();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
 
@@ -125,7 +121,6 @@ export function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         activeSection={activeSection}
-        scrollProgress={scrollProgress}
       />
 
       <main>

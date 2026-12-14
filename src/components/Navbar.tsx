@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/resume';
 
@@ -6,23 +6,37 @@ interface NavbarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   activeSection: string;
-  scrollProgress: number;
 }
 
-export function Navbar({
-  theme,
-  onToggleTheme,
-  activeSection,
-  scrollProgress,
-}: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const updateProgress = () => {
+      const bar = progressBarRef.current;
+      if (!bar) return;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        docHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / docHeight))
+          : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
     const onResize = () => {
       if (window.innerWidth >= 1024) setMobileOpen(false);
+      updateProgress();
     };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   return (
@@ -124,14 +138,15 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Ultra-Thin Scroll Progress Hairline */}
+      {/* Frame-Locked GPU-Composited Scroll Progress Hairline */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent"
         aria-hidden="true"
       >
         <div
-          className="h-full bg-[var(--ink)]/70 transition-[width] duration-100 ease-out"
-          style={{ width: `${scrollProgress}%` }}
+          ref={progressBarRef}
+          className="h-full w-full origin-left bg-[var(--ink)]/75 will-change-transform"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
     </header>
