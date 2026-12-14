@@ -60,24 +60,24 @@ export function EducationSection() {
           ))}
         </div>
 
-        {/* Trilingual Languages Strip */}
+        {/* Multilingual Languages Strip */}
         <div
           style={{ transitionDelay: '160ms' }}
           className={`reveal print-avoid-break pt-12 lg:pt-14 ${
             visible ? 'is-visible' : ''
           }`}
         >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-baseline">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                 Languages
               </p>
               <p className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                Trilingual Communication
+                Multilingual Communication
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-8">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:col-span-8">
               {PROFILE.languages.map((lang) => (
                 <div
                   key={lang.name}

@@ -52,11 +52,14 @@ export const PROFILE = {
   location: 'Sofia, Bulgaria (EU)',
   secondaryLocation: 'Bsalim, Lebanon',
   availability: 'Open to European & International Opportunities',
-  languagesSummary: 'Fluent in English, French, and Arabic',
+  languagesSummary:
+    'Fluent in English, French, and Arabic · Beginner in Bulgarian and Italian',
   languages: [
     { name: 'English', level: 'Full Professional' },
     { name: 'French', level: 'Full Professional' },
     { name: 'Arabic', level: 'Full Professional' },
+    { name: 'Bulgarian', level: 'Beginner' },
+    { name: 'Italian', level: 'Beginner' },
   ],
   summary:
     'Electrical Engineer and PMP-certified project leader specializing in complex system integration, maritime retrofits, industrial automation, and end-to-end technical delivery. Proven track record managing multi-stakeholder engineering projects from feasibility and CAD design through on-site commissioning and regulatory compliance across Europe and the Middle East.',
@@ -90,9 +93,9 @@ export const METRICS: MetricItem[] = [
   },
   {
     index: '03',
-    stat: '3',
-    value: '3 Languages',
-    label: 'English, French, Arabic (Full Professional)',
+    stat: '5',
+    value: '5 Languages',
+    label: 'EN, FR, AR (Full Professional) · BG, IT (Beginner)',
   },
   {
     index: '04',
@@ -232,7 +235,7 @@ export const EDUCATION: EducationItem[] = [
     index: '02',
     eyebrow: 'Secondary Education',
     displayStat: 'GS',
-    degree: 'GS Baccalaureate, General Sciences',
+    degree: 'Baccalaureate, General Sciences',
     institution: 'Mont La Salle, Ain Saadeh',
     detail:
       'General Sciences track built on an intensive foundation in advanced mathematics, physics, and analytical sciences.',
