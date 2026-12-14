@@ -107,7 +107,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'field-operations',
     index: '01',
     role: 'Electrical & Automation Engineering Specialist',
-    organization: 'Independent / Field Operations',
+    organization: 'Independent',
     period: 'Apr 2024 – Present',
     region: 'Bulgaria & Lebanon',
     category: 'Electrical Distribution & Building Automation',

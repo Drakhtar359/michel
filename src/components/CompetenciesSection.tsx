@@ -1,5 +1,8 @@
+import { Briefcase, Cpu, SlidersHorizontal } from 'lucide-react';
 import { COMPETENCIES } from '../data/resume';
 import { useInView } from '../hooks/useInView';
+
+const PILLAR_ICONS = [Briefcase, Cpu, SlidersHorizontal] as const;
 
 export function CompetenciesSection() {
   const { ref, visible } = useInView(0.08);
@@ -7,7 +10,7 @@ export function CompetenciesSection() {
   return (
     <section
       id="competencies"
-      className="print-section scroll-mt-12 bg-[var(--surface-band)] py-24 sm:py-28 lg:py-36"
+      className="print-section scroll-mt-12 bg-[var(--surface-band)] py-16 sm:py-20 lg:py-24"
     >
       <div ref={ref} className="print-container mx-auto max-w-[1120px] px-6">
         {/* Chapter Header */}
@@ -15,55 +18,59 @@ export function CompetenciesSection() {
           <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
             03 · Core Competencies
           </p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-[var(--ink)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
+          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
             Technical Capabilities.
           </h2>
-          <p className="no-print mt-4 text-lg leading-[1.55] text-[var(--ink-muted)] sm:text-xl">
-            Three integrated engineering and project management pillars —
-            structured like a technical specification.
+          <p className="no-print mt-2.5 text-base leading-[1.55] text-[var(--ink-muted)] sm:text-[17px]">
+            Three integrated engineering and project management pillars.
           </p>
         </div>
 
-        {/* Apple Tech Specs Horizontal Specification Rows (Zero Cards) */}
-        <div className="mt-16 border-t border-[var(--hairline)] lg:mt-20">
-          {COMPETENCIES.map((pillar, pIdx) => (
-            <div
-              key={pillar.index}
-              style={{ transitionDelay: `${pIdx * 90}ms` }}
-              className={`reveal print-avoid-break grid grid-cols-1 gap-8 border-b border-[var(--hairline)] py-12 lg:grid-cols-12 lg:gap-12 lg:py-16 ${
-                visible ? 'is-visible' : ''
-              }`}
-            >
-              {/* Left Pillar Title */}
-              <div className="lg:col-span-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  {pillar.index} · {pillar.code}
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-[1.625rem] sm:leading-[1.2]">
-                  {pillar.title}
-                </h3>
-                <p className="no-print mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-                  {pillar.subtitle}
-                </p>
-              </div>
+        {/* Compact UI-Friendly Capability Rows */}
+        <div className="mt-10 border-t border-[var(--hairline)] lg:mt-12">
+          {COMPETENCIES.map((pillar, pIdx) => {
+            const Icon = PILLAR_ICONS[pIdx] ?? Briefcase;
+            return (
+              <div
+                key={pillar.index}
+                style={{ transitionDelay: `${pIdx * 80}ms` }}
+                className={`reveal print-avoid-break grid grid-cols-1 gap-5 border-b border-[var(--hairline)] py-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-8 ${
+                  visible ? 'is-visible' : ''
+                }`}
+              >
+                {/* Left Pillar Identity */}
+                <div className="flex items-start gap-3.5 lg:col-span-4">
+                  <span className="no-print mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--accent-slate)] ring-1 ring-[var(--hairline)] dark:text-slate-300">
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.15rem]">
+                      {pillar.title}
+                    </h3>
+                    <p className="no-print mt-1 text-[13px] leading-snug text-[var(--ink-muted)]">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                </div>
 
-              {/* Right 2-Column Clean Spec Grid */}
-              <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:col-span-8 lg:pt-6">
-                {pillar.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-[15px] leading-[1.55] font-medium text-[var(--ink-strong)] sm:text-base"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-[1.5px] w-3 shrink-0 bg-[var(--ink-muted)]/60"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                {/* Right Compact UI Skill Chips */}
+                <ul className="flex flex-wrap gap-2 lg:col-span-8">
+                  {pillar.items.map((item) => (
+                    <li
+                      key={item}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--surface)] px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.005em] text-[var(--ink-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--hairline-strong)] hover:text-[var(--ink)] hover:shadow-xs"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-slate)]/75 dark:bg-slate-400"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
