@@ -27,12 +27,10 @@ export interface CompetencyPillar {
 
 export interface CertificationItem {
   index: string;
-  eyebrow: string;
-  displayStat: string;
   title: string;
   issuer: string;
-  year: string;
-  detail: string;
+  location?: string;
+  issued: string;
 }
 
 export interface EducationItem {
@@ -211,13 +209,54 @@ export const COMPETENCIES: CompetencyPillar[] = [
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     index: '01',
-    eyebrow: 'Global Credential · Issued 2026',
-    displayStat: 'PMP®',
     title: 'Project Management Professional (PMP)®',
     issuer: 'Project Management Institute (PMI)',
-    year: '2026',
-    detail:
-      'Globally recognized project management credential validating predictive, agile, and hybrid project leadership across complex engineering and multi-stakeholder delivery lifecycles.',
+    issued: '2026',
+  },
+  {
+    index: '02',
+    title: 'ECS — Ballast Water Treatment Systems',
+    issuer: 'TECHCROSS',
+    location: 'Busan, South Korea',
+    issued: 'Sep 2024',
+  },
+  {
+    index: '03',
+    title: 'McKinsey Forward Program',
+    issuer: 'McKinsey & Company',
+    issued: 'Apr 2024',
+  },
+  {
+    index: '04',
+    title: 'Security Awareness and Designated Security Duties',
+    issuer: 'ALS Hellenic Maritime Training Center',
+    location: 'Athens, Greece',
+    issued: 'Feb 2024',
+  },
+  {
+    index: '05',
+    title: 'Safety Familiarization / Basic Training',
+    issuer: 'ALS Hellenic Maritime Training Center',
+    location: 'Athens, Greece',
+    issued: 'Jan 2024',
+  },
+  {
+    index: '06',
+    title: 'Entrepreneurship in Emerging Economies',
+    issuer: 'Harvard Business School',
+    issued: 'Jan 2021',
+  },
+  {
+    index: '07',
+    title: 'Chargé De Consignation (CDC)',
+    issuer: 'BUTEC Utility Services (BUS)',
+    issued: 'Jul 2016',
+  },
+  {
+    index: '08',
+    title: 'Customer Care & Satisfaction',
+    issuer: 'Ministry of Food S.A.L',
+    issued: 'Oct 2015',
   },
 ];
 
