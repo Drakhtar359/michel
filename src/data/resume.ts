@@ -12,8 +12,8 @@ export interface ExperienceItem {
   organization: string;
   region: string;
   category: string;
+  scope: string;
   description: string[];
-  execution: string;
   specs: string[];
 }
 
@@ -109,13 +109,13 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Mouawad Consulting',
     region: 'Maritime & Industrial Advisory',
     category: 'Project Leadership & Systems Integration',
+    scope:
+      'Maritime and industrial engineering consultancy specializing in vessel compliance and environmental retrofits; led end-to-end technical project delivery across design, vendor, and regulatory workflows.',
     description: [
-      'Managed multi-stakeholder technical projects across engineering, vendor, and client teams.',
-      'Directed complex system integration workflows from technical feasibility through delivery.',
-      'Oversaw regulatory compliance workflows and classification society approval standards.',
+      'Led shipboard Ballast Water Treatment System (BWTS) retrofit engineering projects from feasibility through onboard commissioning.',
+      'Oversaw 3D piping and electrical design, vendor coordination, and multi-stakeholder system integration.',
+      'Managed regulatory compliance documentation and classification society approval processes aligned with IMO standards.',
     ],
-    execution:
-      'Led end-to-end shipboard Ballast Water Treatment System (BWTS) retrofit engineering projects, overseeing 3D piping/electrical design, vendor coordination, class approvals, and onboard commissioning.',
     specs: [
       'BWTS Retrofits',
       'AutoCAD Plant 3D',
@@ -132,13 +132,13 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Independent / Field Operations',
     region: 'Bulgaria & Lebanon',
     category: 'Electrical Distribution & Building Automation',
+    scope:
+      'Independent electrical engineering and smart building operations serving residential, commercial, and industrial clients across Bulgaria and Lebanon, covering technical design through field commissioning.',
     description: [
-      'Residential, commercial, and industrial electrical distribution design and execution.',
-      'Smart building automation architectures and low-voltage system integration.',
-      'End-to-end technical systems delivery and field commissioning.',
+      'Designed and executed power distribution boards and structured lighting systems.',
+      'Engineered and deployed CCTV security architectures and low-voltage infrastructure.',
+      'Delivered smart building automation integrating Zigbee and Matter ecosystems from specification to on-site handover.',
     ],
-    execution:
-      'Designed and executed distribution boards, structured lighting, CCTV security architectures, and Zigbee/Matter building automation systems.',
     specs: [
       'Power Distribution Boards',
       'Structured Lighting',
@@ -154,12 +154,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Internet of Trees (IOTree)',
     region: 'Embedded & IoT Systems',
     category: 'Hardware Prototyping',
+    scope:
+      'Connected hardware and IoT engineering team focused on embedded sensing and automation; contributed to hardware prototyping and API-driven automation workflows.',
     description: [
-      'IoT hardware prototyping and embedded system assembly.',
-      'API-driven automation workflows and device integration.',
-    ],
-    execution:
       'Built and refined embedded automation systems using Arduino and Raspberry Pi architectures.',
+      'Developed and tested API-driven hardware-to-software control workflows and device prototypes.',
+    ],
     specs: [
       'Arduino',
       'Raspberry Pi',

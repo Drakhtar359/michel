@@ -70,13 +70,22 @@ export function ExperienceSection() {
                 <div className="space-y-6 lg:col-span-7">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                      Scope
+                    </p>
+                    <p className="mt-2 text-base leading-[1.68] text-[var(--ink-strong)] sm:text-[17px]">
+                      {item.scope}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                       Description
                     </p>
                     <ul className="mt-3 space-y-2.5">
                       {item.description.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-3 text-base leading-[1.65] text-[var(--ink-strong)] sm:text-[17px]"
+                          className="flex items-start gap-3 text-base leading-[1.65] text-[var(--ink-secondary)] sm:text-[17px]"
                         >
                           <span
                             aria-hidden="true"
@@ -86,15 +95,6 @@ export function ExperienceSection() {
                         </li>
                       ))}
                     </ul>
-                  </div>
-
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                      Execution
-                    </p>
-                    <p className="mt-2 text-base leading-[1.68] text-[var(--ink-secondary)] sm:text-[17px]">
-                      {item.execution}
-                    </p>
                   </div>
 
                   {/* Clean Inline Technical Specs (No Pill Boxes) */}
