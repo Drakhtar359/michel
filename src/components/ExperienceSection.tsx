@@ -43,12 +43,12 @@ export function ExperienceSection() {
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10">
                 {/* Left Role Identity Column (4 cols) */}
                 <div className="lg:col-span-4">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                     <span className="tabular-nums text-[var(--ink)]">
                       {item.index}
                     </span>
                     <span aria-hidden="true">—</span>
-                    <span>{item.region}</span>
+                    <span>{item.period ?? item.region}</span>
                   </div>
 
                   <h3 className="mt-2 text-xl font-semibold tracking-[-0.025em] text-[var(--ink)] sm:text-[1.35rem] sm:leading-[1.22]">
@@ -60,7 +60,7 @@ export function ExperienceSection() {
                   </p>
 
                   <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                    {item.category}
+                    {item.period ? `${item.region} · ${item.category}` : item.category}
                   </p>
                 </div>
 

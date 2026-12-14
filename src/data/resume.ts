@@ -10,6 +10,7 @@ export interface ExperienceItem {
   index: string;
   role: string;
   organization: string;
+  period?: string;
   region: string;
   category: string;
   scope: string;
@@ -103,10 +104,10 @@ export const METRICS: MetricItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'mouawad-consulting',
+    id: 'mouawad-pm',
     index: '01',
-    role: 'Senior Project Engineer',
-    organization: 'Mouawad Consulting',
+    role: 'Project Manager',
+    organization: 'Mouawad Consulting AS',
     region: 'Maritime & Industrial Advisory',
     category: 'Project Leadership & Systems Integration',
     scope:
@@ -126,8 +127,30 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    id: 'field-operations',
+    id: 'mouawad-epe',
     index: '02',
+    role: 'Electrical Project Engineer',
+    organization: 'Mouawad Consulting AS',
+    period: 'Feb 2021 – Jan 2024',
+    region: 'Maritime Engineering',
+    category: 'Electrical Design & Shipboard Retrofits',
+    scope:
+      'Maritime engineering consultancy delivering shipboard environmental compliance upgrades; engineered electrical installations, performed onboard 3D vessel scans, and coordinated technical execution with vessel crews.',
+    description: [
+      'Designed electrical systems for the installation of new Ballast Water Treatment Systems (BWTS).',
+      'Retrofitted new water management systems on existing ships.',
+      'Scanned ships on-board and communicated directly with ship owners and chief engineers.',
+    ],
+    specs: [
+      'Electrical System Design',
+      'BWTS Retrofits',
+      'On-Board 3D Scanning',
+      'Ship Owner & Chief Engineer Liaison',
+    ],
+  },
+  {
+    id: 'field-operations',
+    index: '03',
     role: 'Electrical & Automation Engineering Specialist',
     organization: 'Independent / Field Operations',
     region: 'Bulgaria & Lebanon',
@@ -148,8 +171,29 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
+    id: 'trust-contracting',
+    index: '04',
+    role: 'Site Engineer',
+    organization: 'Trust for Contracting & Trading',
+    period: 'Oct 2020 – Jan 2021',
+    region: 'Beirut, Lebanon',
+    category: 'Field Supervision & Rehabilitation',
+    scope:
+      'Contracting and trading firm executing urban rehabilitation works; managed field supervision, standards enforcement, and INGO coordination across multi-unit residential renovations.',
+    description: [
+      'Supervised on-field workers to ensure compliance with engineering standards and regulations.',
+      'Followed up and worked directly with an INGO in the Beirut renovation program covering more than 60 dwelling units.',
+    ],
+    specs: [
+      'Field Supervision',
+      'Standards & Regulatory Compliance',
+      'INGO Coordination',
+      'Beirut Renovation Program (60+ Units)',
+    ],
+  },
+  {
     id: 'iotree',
-    index: '03',
+    index: '05',
     role: 'Engineering Intern',
     organization: 'Internet of Trees (IOTree)',
     region: 'Embedded & IoT Systems',
