@@ -53,11 +53,11 @@ export const PROFILE = {
   languagesSummary:
     'Fluent in English, French, and Arabic · Beginner in Bulgarian and Italian',
   languages: [
-    { name: 'English', level: 'Full Professional' },
-    { name: 'French', level: 'Full Professional' },
-    { name: 'Arabic', level: 'Full Professional' },
-    { name: 'Bulgarian', level: 'Beginner' },
-    { name: 'Italian', level: 'Beginner' },
+    { name: 'English', level: 'Full Professional', proficiency: 100 },
+    { name: 'French', level: 'Full Professional', proficiency: 100 },
+    { name: 'Arabic', level: 'Full Professional', proficiency: 100 },
+    { name: 'Bulgarian', level: 'Beginner', proficiency: 28 },
+    { name: 'Italian', level: 'Beginner', proficiency: 28 },
   ],
   summary:
     'Electrical Engineer and PMP-certified project leader specializing in complex system integration, maritime retrofits, industrial automation, and end-to-end technical delivery. Proven track record managing multi-stakeholder engineering projects from feasibility and CAD design through on-site commissioning and regulatory compliance across Europe and the Middle East.',
@@ -211,7 +211,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     index: '01',
     title: 'Project Management Professional (PMP)®',
     issuer: 'Project Management Institute (PMI)',
-    issued: '2026',
+    issued: 'Jul 2026',
   },
   {
     index: '02',
