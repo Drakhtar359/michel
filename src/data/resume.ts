@@ -40,7 +40,8 @@ export interface EducationItem {
   eyebrow: string;
   displayStat: string;
   degree: string;
-  instruction: string;
+  institution: string;
+  meta?: string;
   detail: string;
 }
 
@@ -83,9 +84,9 @@ export const METRICS: MetricItem[] = [
   },
   {
     index: '02',
-    stat: 'B.E.',
-    value: 'B.E. Electrical Engineering',
-    label: 'Completed in English',
+    stat: 'B.Eng.',
+    value: 'B.Eng. Electrical Engineering',
+    label: 'Notre Dame University · Completed in English',
   },
   {
     index: '03',
@@ -221,10 +222,20 @@ export const EDUCATION: EducationItem[] = [
   {
     index: '01',
     eyebrow: 'Undergraduate Engineering Degree',
-    displayStat: 'B.E.',
+    displayStat: 'B.Eng.',
     degree: 'Bachelor of Engineering in Electrical Engineering',
-    instruction: 'Instruction in English',
+    institution: 'Notre Dame University, Zouk Mosbeh',
+    meta: 'Instruction in English',
     detail:
       'Comprehensive engineering curriculum spanning power distribution systems, electrical machines, control architectures, electronics, and complex systems engineering.',
+  },
+  {
+    index: '02',
+    eyebrow: 'Secondary Education · General Sciences',
+    displayStat: 'GS',
+    degree: 'GS Baccalaureate, General Sciences',
+    institution: 'Mont La Salle, Ain Saadeh',
+    detail:
+      'General Sciences track built on an intensive foundation in advanced mathematics, physics, and analytical sciences.',
   },
 ];

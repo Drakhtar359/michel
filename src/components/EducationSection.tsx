@@ -44,7 +44,13 @@ export function EducationSection() {
                   {edu.degree}
                 </h3>
                 <p className="mt-2 text-base font-medium text-[var(--accent-slate)] dark:text-slate-300 sm:text-lg">
-                  {edu.instruction}
+                  {edu.institution}
+                  {edu.meta ? (
+                    <span className="font-normal text-[var(--ink-muted)]">
+                      {' '}
+                      · {edu.meta}
+                    </span>
+                  ) : null}
                 </p>
                 <p className="mt-5 max-w-2xl text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-[17px]">
                   {edu.detail}
