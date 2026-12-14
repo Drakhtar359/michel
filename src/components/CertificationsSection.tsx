@@ -20,42 +20,31 @@ export function CertificationsSection() {
           </h2>
         </div>
 
-        {/* Compact Hairline-Divided Certification List (Newest to Oldest, Zero Cards) */}
+        {/* Compact Hairline-Divided Certification List (Name First, Embedded Location, Date Right) */}
         <div className="mt-14 border-t border-[var(--hairline)] lg:mt-16">
           {CERTIFICATIONS.map((cert, idx) => (
             <article
               key={cert.index}
               style={{ transitionDelay: `${idx * 45}ms` }}
-              className={`reveal print-avoid-break group grid grid-cols-1 gap-2 border-b border-[var(--hairline)] py-5 transition-colors duration-200 hover:bg-[var(--surface-band)]/55 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-3 sm:py-5 lg:py-6 ${
+              className={`reveal print-avoid-break flex flex-col justify-between gap-1.5 border-b border-[var(--hairline)] py-5 transition-colors duration-200 hover:bg-[var(--surface-band)]/55 sm:flex-row sm:items-baseline sm:gap-8 sm:px-3 lg:py-6 ${
                 visible ? 'is-visible' : ''
               }`}
             >
-              {/* Index & Issued Date */}
-              <div className="flex items-center gap-3 font-mono text-[12px] tabular-nums text-[var(--ink-muted)] sm:col-span-3">
-                <span className="text-[11px] opacity-65">{cert.index}</span>
-                <span className="font-medium text-[var(--ink-secondary)]">
-                  {cert.issued}
-                </span>
-              </div>
-
-              {/* Title & Issuer */}
-              <div className="sm:col-span-6">
+              {/* Title & Issuer with Embedded Location */}
+              <div className="min-w-0">
                 <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[var(--ink)] sm:text-[17px]">
                   {cert.title}
                 </h3>
                 <p className="mt-0.5 text-[14px] text-[var(--ink-muted)]">
                   {cert.issuer}
+                  {cert.location ? ` · ${cert.location}` : ''}
                 </p>
               </div>
 
-              {/* Optional Location */}
-              <div className="sm:col-span-3 sm:text-right">
-                {cert.location && (
-                  <span className="font-mono text-[11px] tracking-[0.04em] text-[var(--ink-muted)]">
-                    {cert.location}
-                  </span>
-                )}
-              </div>
+              {/* Issued Date */}
+              <span className="shrink-0 font-mono text-[12px] font-medium tabular-nums text-[var(--ink-secondary)]">
+                {cert.issued}
+              </span>
             </article>
           ))}
         </div>
