@@ -104,10 +104,34 @@ export const METRICS: MetricItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'mouawad-pm',
+    id: 'field-operations',
     index: '01',
+    role: 'Electrical & Automation Engineering Specialist',
+    organization: 'Independent / Field Operations',
+    period: 'Apr 2024 – Present',
+    region: 'Bulgaria & Lebanon',
+    category: 'Electrical Distribution & Building Automation',
+    scope:
+      'Independent electrical engineering and smart building operations serving residential, commercial, and industrial clients across Bulgaria and Lebanon, covering technical design through field commissioning.',
+    description: [
+      'Designed and executed power distribution boards and structured lighting systems.',
+      'Engineered and deployed CCTV security architectures and low-voltage infrastructure.',
+      'Delivered smart building automation integrating Zigbee and Matter ecosystems from specification to on-site handover.',
+    ],
+    specs: [
+      'Power Distribution Boards',
+      'Structured Lighting',
+      'CCTV Security Architecture',
+      'Zigbee & Matter',
+      'Field Commissioning',
+    ],
+  },
+  {
+    id: 'mouawad-pm',
+    index: '02',
     role: 'Project Manager',
     organization: 'Mouawad Consulting AS',
+    period: 'Feb 2024 – Aug 2026',
     region: 'Maritime & Industrial Advisory',
     category: 'Project Leadership & Systems Integration',
     scope:
@@ -128,7 +152,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'mouawad-epe',
-    index: '02',
+    index: '03',
     role: 'Electrical Project Engineer',
     organization: 'Mouawad Consulting AS',
     period: 'Feb 2021 – Jan 2024',
@@ -146,28 +170,6 @@ export const EXPERIENCE: ExperienceItem[] = [
       'BWTS Retrofits',
       'On-Board 3D Scanning',
       'Ship Owner & Chief Engineer Liaison',
-    ],
-  },
-  {
-    id: 'field-operations',
-    index: '03',
-    role: 'Electrical & Automation Engineering Specialist',
-    organization: 'Independent / Field Operations',
-    region: 'Bulgaria & Lebanon',
-    category: 'Electrical Distribution & Building Automation',
-    scope:
-      'Independent electrical engineering and smart building operations serving residential, commercial, and industrial clients across Bulgaria and Lebanon, covering technical design through field commissioning.',
-    description: [
-      'Designed and executed power distribution boards and structured lighting systems.',
-      'Engineered and deployed CCTV security architectures and low-voltage infrastructure.',
-      'Delivered smart building automation integrating Zigbee and Matter ecosystems from specification to on-site handover.',
-    ],
-    specs: [
-      'Power Distribution Boards',
-      'Structured Lighting',
-      'CCTV Security Architecture',
-      'Zigbee & Matter',
-      'Field Commissioning',
     ],
   },
   {
