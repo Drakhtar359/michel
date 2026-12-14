@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --surface-elevated: #f4f5f7;
+  --ink: #0a0a0a;
+  --ink-secondary: #374151;
+  --ink-muted: #64748b;
+  --hairline: #e5e5e5;
+  --hairline-strong: #cbd5e1;
+  --accent: #0f172a;
+  --accent-slate: #2c3e50;
+  --accent-ink: #ffffff;
+  --grid-dot: rgba(15, 23, 42, 0.045);
+}
+
+.dark {
+  --surface: #0a0b0d;
+  --surface-subtle: #111317;
+  --surface-elevated: #171a21;
+  --ink: #f5f6f8;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #8b95a5;
+  --hairline: #232730;
+  --hairline-strong: #374151;
+  --accent: #e2e8f0;
+  --accent-slate: #94a3b8;
+  --accent-ink: #0a0b0d;
+  --grid-dot: rgba(226, 232, 240, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface);
+    color: var(--ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-slate);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-slate);
+    outline-offset: 2px;
+  }
+}
+
+.arch-grid-bg {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only {
+  display: none;
+}
+
+/* ==========================================================================
+   Print Stylesheet — Executive 1-to-2 Page Resume Output
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  :root,
+  .dark {
+    --surface: #ffffff !important;
+    --surface-subtle: #ffffff !important;
+    --surface-elevated: #f8fafc !important;
+    --ink: #0a0a0a !important;
+    --ink-secondary: #1f2937 !important;
+    --ink-muted: #4b5563 !important;
+    --hairline: #d4d4d8 !important;
+    --hairline-strong: #a1a1aa !important;
+    --accent: #0f172a !important;
+    --accent-slate: #2c3e50 !important;
+    --accent-ink: #ffffff !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+    animation: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .arch-grid-bg {
+    background-image: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .print-section {
+    padding-top: 12pt !important;
+    padding-bottom: 12pt !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .print-hero {
+    padding-top: 0 !important;
+    padding-bottom: 12pt !important;
+  }
+
+  .print-hero h1 {
+    font-size: 22pt !important;
+    line-height: 1.1 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .print-grid-12 {
+    display: block !important;
+  }
+
+  .print-aside {
+    position: static !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .print-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  .print-pillars {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .print-credentials {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  a {
+    color: #0a0a0a !important;
+    text-decoration: none !important;
+  }
+}
