@@ -73,14 +73,14 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="no-print scroll-mt-12 bg-[var(--surface-band)] py-24 sm:py-28 lg:py-36"
+      className="no-print scroll-mt-12 bg-[var(--surface)] py-24 sm:py-28 lg:py-36"
     >
       <div ref={ref} className="mx-auto max-w-[1120px] px-6">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
-          {/* Left Direct Editorial Contact Block (Zero Boxed Cards) */}
+          {/* Left Direct Editorial Contact Block */}
           <div className={`reveal lg:col-span-5 ${visible ? 'is-visible' : ''}`}>
             <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              05 · Contact
+              06 · Contact
             </p>
             <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-[var(--ink)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
               Let&apos;s work together.
@@ -126,11 +126,25 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
               <div className="py-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                  Location
+                  Locations
                 </p>
-                <p className="mt-2 text-[15px] leading-relaxed font-medium text-[var(--ink-strong)]">
-                  {PROFILE.locationFull}
-                </p>
+                <div className="mt-2.5 space-y-1.5 text-[15px]">
+                  <p className="font-medium text-[var(--ink-strong)]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                      Primary ·{' '}
+                    </span>
+                    {PROFILE.location}
+                  </p>
+                  <p className="font-medium text-[var(--ink-strong)]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                      Secondary ·{' '}
+                    </span>
+                    {PROFILE.secondaryLocation}
+                  </p>
+                  <p className="pt-1 text-xs text-[var(--ink-muted)]">
+                    {PROFILE.availability}
+                  </p>
+                </div>
               </div>
 
               <div className="py-6">
@@ -153,7 +167,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Right Open Minimalist Contact Form (Zero Outer Card Wrapper) */}
+          {/* Right Open Minimalist Contact Form */}
           <div
             style={{ transitionDelay: '100ms' }}
             className={`reveal lg:col-span-7 lg:pt-10 ${

@@ -41,7 +41,7 @@ export function Navbar({
 
         {/* Clean Single-Row Anchor Links (Zero Pills, Zero Boxes) */}
         <nav
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
           aria-label="Primary navigation"
         >
           {NAV_ITEMS.map((item) => {

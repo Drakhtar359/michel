@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CertificationsSection } from './components/CertificationsSection';
 import { CompetenciesSection } from './components/CompetenciesSection';
 import { ContactSection } from './components/ContactSection';
-import { CredentialsSection } from './components/CredentialsSection';
+import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -52,7 +53,6 @@ export function App() {
         docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       setScrollProgress(progress);
 
-      // Determine active section based on viewport anchor threshold
       const threshold = 140;
       let current: string = NAV_ITEMS[0].id;
       for (const item of NAV_ITEMS) {
@@ -120,7 +120,7 @@ export function App() {
     <div className="min-h-screen bg-[var(--surface)] text-[var(--ink)]">
       <a
         href="#overview"
-        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:border focus:border-[var(--ink)] focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--ink)]"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:border focus:border-[var(--ink)] focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--ink)]"
       >
         Skip to main content
       </a>
@@ -137,7 +137,8 @@ export function App() {
         <Hero />
         <ExperienceSection />
         <CompetenciesSection />
-        <CredentialsSection />
+        <CertificationsSection />
+        <EducationSection />
         <ContactSection onNotify={showToast} />
       </main>
 

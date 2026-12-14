@@ -7,13 +7,13 @@ export function Hero() {
 
   return (
     <section id="overview" className="scroll-mt-12 bg-[var(--surface)]">
-      {/* Full-Bleed Editorial Hero Band */}
-      <div className="print-hero mx-auto max-w-[1120px] px-6 pt-14 pb-0 sm:pt-20 lg:pt-24">
-        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+      {/* Full-Bleed Editorial Hero Band — Symmetrical Vertical Alignment */}
+      <div className="print-hero mx-auto max-w-[1120px] px-6 py-16 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Typography Column */}
-          <div className="pb-4 lg:col-span-7 lg:self-center lg:pb-24">
+          <div className="lg:col-span-7">
             <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              {PROFILE.location}
+              {PROFILE.location} · {PROFILE.secondaryLocation}
             </p>
 
             <h1 className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-[var(--ink)] sm:text-6xl lg:text-[4.75rem] lg:leading-[1.02]">
@@ -25,7 +25,11 @@ export function Hero() {
             </p>
 
             <p className="mt-3 text-sm text-[var(--ink-muted)] sm:text-[15px]">
-              Based in {PROFILE.location} · {PROFILE.languagesSummary}
+              Based in {PROFILE.location} · Secondary: {PROFILE.secondaryLocation}
+              <span className="mx-1.5" aria-hidden="true">
+                ·
+              </span>
+              {PROFILE.languagesSummary}
             </p>
 
             {/* Print-Only Inline Contact Line */}
@@ -34,7 +38,9 @@ export function Hero() {
               <span className="mx-2">·</span>
               <span>{PROFILE.linkedinHandle}</span>
               <span className="mx-2">·</span>
-              <span>{PROFILE.locationFull}</span>
+              <span>
+                {PROFILE.location} / {PROFILE.secondaryLocation}
+              </span>
             </div>
 
             <p className="mt-7 max-w-[580px] text-base leading-[1.68] text-[var(--ink-secondary)] sm:text-[17px] sm:leading-[1.72]">
@@ -76,9 +82,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Frameless Studio Portrait Stage */}
-          <div className="portrait-entrance relative mx-auto w-full max-w-[400px] sm:max-w-[440px] lg:col-span-5 lg:max-w-none">
-            <div className="print-portrait relative overflow-hidden rounded-t-[28px] bg-[#d6dae8] dark:bg-[#1a1d26]">
+          {/* Symmetrically Aligned Frameless Studio Portrait */}
+          <div className="portrait-entrance relative mx-auto w-full max-w-[380px] sm:max-w-[420px] lg:col-span-5 lg:max-w-none">
+            <div className="print-portrait overflow-hidden rounded-[24px] bg-[#d6dae8] dark:bg-[#1a1d26]">
               <img
                 src={PROFILE.portraitSrc}
                 alt="Michel Akl — Electrical Engineer and PMP-certified Project Leader"
@@ -86,12 +92,7 @@ export function Hero() {
                 height={1800}
                 loading="eager"
                 decoding="async"
-                className="portrait-image block aspect-[4/5] w-full object-cover object-[center_14%] lg:aspect-[10/12.5]"
-              />
-              {/* Subtle bottom melt seamlessly uniting portrait into the obsidian Keynote band */}
-              <div
-                aria-hidden="true"
-                className="no-print pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0b0e] via-[#0a0b0e]/45 to-transparent"
+                className="portrait-image block aspect-[4/5] w-full object-cover object-[center_14%]"
               />
             </div>
           </div>

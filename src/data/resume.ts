@@ -25,14 +25,22 @@ export interface CompetencyPillar {
   items: string[];
 }
 
-export interface CredentialItem {
+export interface CertificationItem {
   index: string;
   eyebrow: string;
   displayStat: string;
-  type: 'Certification' | 'Degree';
   title: string;
   issuer: string;
-  meta: string;
+  year: string;
+  detail: string;
+}
+
+export interface EducationItem {
+  index: string;
+  eyebrow: string;
+  displayStat: string;
+  degree: string;
+  instruction: string;
   detail: string;
 }
 
@@ -41,7 +49,8 @@ export const PROFILE = {
   monogram: 'MA',
   title: 'Electrical Engineer | Project Management Professional (PMP)®',
   location: 'Sofia, Bulgaria (EU)',
-  locationFull: 'Sofia, Bulgaria — Open to European & International Opportunities',
+  secondaryLocation: 'Bsalim, Lebanon',
+  availability: 'Open to European & International Opportunities',
   languagesSummary: 'Fluent in English, French, and Arabic',
   languages: [
     { name: 'English', level: 'Full Professional' },
@@ -60,8 +69,9 @@ export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', index: '01' },
   { id: 'experience', label: 'Experience', index: '02' },
   { id: 'competencies', label: 'Core Competencies', index: '03' },
-  { id: 'credentials', label: 'Education & Credentials', index: '04' },
-  { id: 'contact', label: 'Contact', index: '05' },
+  { id: 'certifications', label: 'Certifications', index: '04' },
+  { id: 'education', label: 'Education', index: '05' },
+  { id: 'contact', label: 'Contact', index: '06' },
 ] as const;
 
 export const METRICS: MetricItem[] = [
@@ -194,27 +204,27 @@ export const COMPETENCIES: CompetencyPillar[] = [
   },
 ];
 
-export const CREDENTIALS: CredentialItem[] = [
+export const CERTIFICATIONS: CertificationItem[] = [
   {
     index: '01',
-    eyebrow: 'Certification · 2026',
+    eyebrow: 'Global Credential · Issued 2026',
     displayStat: 'PMP®',
-    type: 'Certification',
     title: 'Project Management Professional (PMP)®',
     issuer: 'Project Management Institute (PMI)',
-    meta: '2026',
+    year: '2026',
     detail:
-      'Global standard certification validating predictive, agile, and hybrid project leadership across complex engineering lifecycles.',
+      'Globally recognized project management credential validating predictive, agile, and hybrid project leadership across complex engineering and multi-stakeholder delivery lifecycles.',
   },
+];
+
+export const EDUCATION: EducationItem[] = [
   {
-    index: '02',
-    eyebrow: 'Degree · English Curriculum',
+    index: '01',
+    eyebrow: 'Undergraduate Engineering Degree',
     displayStat: 'B.E.',
-    type: 'Degree',
-    title: 'Bachelor of Engineering in Electrical Engineering',
-    issuer: 'Instruction in English',
-    meta: 'Electrical Engineering',
+    degree: 'Bachelor of Engineering in Electrical Engineering',
+    instruction: 'Instruction in English',
     detail:
-      'Comprehensive foundation in power distribution, control architectures, electrical systems, electronics, and systems engineering.',
+      'Comprehensive engineering curriculum spanning power distribution systems, electrical machines, control architectures, electronics, and complex systems engineering.',
   },
 ];

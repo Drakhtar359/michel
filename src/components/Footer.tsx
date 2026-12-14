@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onDownloadPdf }: FooterProps) {
   return (
-    <footer className="no-print bg-[var(--surface-band)]">
+    <footer className="no-print bg-[var(--surface)]">
       <div className="mx-auto max-w-[1120px] px-6">
         <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--hairline)] py-7 text-[12px] text-[var(--ink-muted)] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -15,7 +15,9 @@ export function Footer({ onDownloadPdf }: FooterProps) {
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
-            <span className="hidden sm:inline">{PROFILE.location}</span>
+            <span className="hidden sm:inline">
+              {PROFILE.location} · {PROFILE.secondaryLocation}
+            </span>
           </div>
 
           <div className="flex items-center gap-6">
