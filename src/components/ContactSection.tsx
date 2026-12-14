@@ -126,6 +126,27 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
               <div className="py-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  Phone
+                </p>
+                <div className="mt-2.5 space-y-1.5 text-[15px]">
+                  {PROFILE.phones.map((phone) => (
+                    <div key={phone.code} className="flex items-baseline gap-3">
+                      <span className="w-6 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                        {phone.code}
+                      </span>
+                      <a
+                        href={phone.href}
+                        className="font-mono text-[14.5px] font-medium tabular-nums text-[var(--ink-strong)] transition-opacity hover:opacity-70"
+                      >
+                        {phone.display}
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="py-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                   Locations
                 </p>
                 <div className="mt-2.5 space-y-1 text-[15px]">

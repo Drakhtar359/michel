@@ -60,9 +60,13 @@ export const PROFILE = {
   ],
   summary:
     'Electrical Engineer and PMP-certified project leader specializing in complex system integration, maritime retrofits, industrial automation, and end-to-end technical delivery. Proven track record managing multi-stakeholder engineering projects from feasibility and CAD design through on-site commissioning and regulatory compliance across Europe and the Middle East.',
-  email: 'contact@michelakl.com',
-  linkedinUrl: 'https://www.linkedin.com/in/michel-akl',
-  linkedinHandle: 'linkedin.com/in/michel-akl',
+  email: 'michel.georges.akl@gmail.com',
+  phones: [
+    { code: 'BG', display: '+359 87 728 2470', href: 'tel:+359877282470' },
+    { code: 'LB', display: '+961 78 847 997', href: 'tel:+96178847997' },
+  ],
+  linkedinUrl: 'https://www.linkedin.com/in/michelgakl/',
+  linkedinHandle: 'linkedin.com/in/michelgakl',
   portraitSrc: '/michel-portrait.jpg',
 } as const;
 
@@ -253,7 +257,6 @@ export const COMPETENCIES: CompetencyPillar[] = [
       'AutoCAD Plant 3D (3D Modeling & Isometric Drafting)',
       'Embedded Systems (Arduino, Raspberry Pi)',
       'Excel Power Query',
-      'Tableau',
       'Technical Reporting',
     ],
   },

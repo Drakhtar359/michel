@@ -30,11 +30,11 @@ export function Hero() {
             <div className="print-only mt-3 border-t border-b border-[var(--hairline)] py-1.5 font-mono text-[8.5pt] text-[var(--ink-secondary)]">
               <span>{PROFILE.email}</span>
               <span className="mx-2">·</span>
-              <span>{PROFILE.linkedinHandle}</span>
-              <span className="mx-2">·</span>
               <span>
-                {PROFILE.location} / {PROFILE.secondaryLocation}
+                {PROFILE.phones.map((p) => `${p.code} ${p.display}`).join(' / ')}
               </span>
+              <span className="mx-2">·</span>
+              <span>{PROFILE.linkedinHandle}</span>
             </div>
 
             <p className="mt-7 max-w-[580px] text-base leading-[1.68] text-[var(--ink-secondary)] sm:text-[17px] sm:leading-[1.72]">
