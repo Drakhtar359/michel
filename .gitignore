@@ -19,3 +19,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw unoptimized camera source (site uses optimized public/michel-portrait.jpg)
+public/Michel_Akl.JPG

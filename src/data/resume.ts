@@ -1,5 +1,6 @@
 export interface MetricItem {
   index: string;
+  stat: string;
   value: string;
   label: string;
 }
@@ -26,6 +27,8 @@ export interface CompetencyPillar {
 
 export interface CredentialItem {
   index: string;
+  eyebrow: string;
+  displayStat: string;
   type: 'Certification' | 'Degree';
   title: string;
   issuer: string;
@@ -50,13 +53,7 @@ export const PROFILE = {
   email: 'contact@michelakl.com',
   linkedinUrl: 'https://www.linkedin.com/in/michel-akl',
   linkedinHandle: 'linkedin.com/in/michel-akl',
-  dossierSpecs: [
-    { key: 'CREDENTIAL', value: 'PMP® (PMI, 2026)' },
-    { key: 'DEGREE', value: 'B.E. Electrical Engineering' },
-    { key: 'BASE', value: 'Sofia, Bulgaria (EU)' },
-    { key: 'REGIONS', value: 'Europe & Middle East' },
-    { key: 'LANGUAGES', value: 'EN · FR · AR' },
-  ],
+  portraitSrc: '/michel-portrait.jpg',
 } as const;
 
 export const NAV_ITEMS = [
@@ -70,21 +67,25 @@ export const NAV_ITEMS = [
 export const METRICS: MetricItem[] = [
   {
     index: '01',
+    stat: 'PMP®',
     value: 'PMP® Certified',
     label: 'Project Management Institute',
   },
   {
     index: '02',
+    stat: 'B.E.',
     value: 'B.E. Electrical Engineering',
     label: 'Completed in English',
   },
   {
     index: '03',
+    stat: '3',
     value: '3 Languages',
     label: 'English, French, Arabic (Full Professional)',
   },
   {
     index: '04',
+    stat: 'EU · ME',
     value: 'Multi-Region Delivery',
     label: 'Europe & Middle East Field & Office Execution',
   },
@@ -105,7 +106,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     specs: [
       'BWTS Retrofits',
       'AutoCAD Plant 3D',
-      'Piping & Electrical Design',
+      '3D Piping & Electrical Design',
       'Class Approvals',
       'Onboard Commissioning',
       'IMO Compliance',
@@ -126,7 +127,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Power Distribution Boards',
       'Structured Lighting',
       'CCTV Security Architecture',
-      'Zigbee & Matter Automation',
+      'Zigbee & Matter',
       'Field Commissioning',
     ],
   },
@@ -155,7 +156,7 @@ export const COMPETENCIES: CompetencyPillar[] = [
     index: '01',
     code: 'PM.DELIVERY',
     title: 'Project Management & Delivery',
-    subtitle: 'Governance, execution control, and lifecycle ownership',
+    subtitle: 'Governance, execution control, and end-to-end lifecycle ownership.',
     items: [
       'PMP® Methodologies',
       'Multi-Stakeholder Coordination',
@@ -169,7 +170,7 @@ export const COMPETENCIES: CompetencyPillar[] = [
     index: '02',
     code: 'EE.SYSTEMS',
     title: 'Electrical & Industrial Systems',
-    subtitle: 'Power, maritime retrofits, and intelligent building infrastructure',
+    subtitle: 'Power infrastructure, maritime retrofits, and intelligent automation.',
     items: [
       'Power Distribution Design',
       'Shipboard Systems & Retrofits (IMO Compliance)',
@@ -181,7 +182,7 @@ export const COMPETENCIES: CompetencyPillar[] = [
     index: '03',
     code: 'ENG.TOOLS',
     title: 'Engineering & Analytical Tools',
-    subtitle: 'CAD engineering, embedded platforms, and operational analytics',
+    subtitle: '3D engineering CAD, embedded hardware, and operational analytics.',
     items: [
       'AutoCAD',
       'AutoCAD Plant 3D (3D Modeling & Isometric Drafting)',
@@ -196,20 +197,24 @@ export const COMPETENCIES: CompetencyPillar[] = [
 export const CREDENTIALS: CredentialItem[] = [
   {
     index: '01',
+    eyebrow: 'Certification · 2026',
+    displayStat: 'PMP®',
     type: 'Certification',
     title: 'Project Management Professional (PMP)®',
     issuer: 'Project Management Institute (PMI)',
-    meta: 'ISSUED 2026',
+    meta: '2026',
     detail:
       'Global standard certification validating predictive, agile, and hybrid project leadership across complex engineering lifecycles.',
   },
   {
     index: '02',
+    eyebrow: 'Degree · English Curriculum',
+    displayStat: 'B.E.',
     type: 'Degree',
     title: 'Bachelor of Engineering in Electrical Engineering',
-    issuer: 'Undergraduate Engineering Degree',
-    meta: 'INSTRUCTION IN ENGLISH',
+    issuer: 'Instruction in English',
+    meta: 'Electrical Engineering',
     detail:
-      'Comprehensive foundation in power systems, electrical distribution, control architectures, electronics, and systems engineering.',
+      'Comprehensive foundation in power distribution, control architectures, electrical systems, electronics, and systems engineering.',
   },
 ];
