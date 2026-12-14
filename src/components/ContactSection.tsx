@@ -128,17 +128,11 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                   Locations
                 </p>
-                <div className="mt-2.5 space-y-1.5 text-[15px]">
+                <div className="mt-2.5 space-y-1 text-[15px]">
                   <p className="font-medium text-[var(--ink-strong)]">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                      Primary ·{' '}
-                    </span>
                     {PROFILE.location}
                   </p>
                   <p className="font-medium text-[var(--ink-strong)]">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                      Secondary ·{' '}
-                    </span>
                     {PROFILE.secondaryLocation}
                   </p>
                   <p className="pt-1 text-xs text-[var(--ink-muted)]">

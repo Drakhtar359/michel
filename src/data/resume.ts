@@ -47,11 +47,9 @@ export const PROFILE = {
   name: 'Michel Akl',
   monogram: 'MA',
   title: 'Electrical Engineer | Project Management Professional (PMP)®',
-  location: 'Sofia, Bulgaria (EU)',
+  location: 'Sofia, Bulgaria',
   secondaryLocation: 'Bsalim, Lebanon',
   availability: 'Open to European & International Opportunities',
-  languagesSummary:
-    'Fluent in English, French, and Arabic · Beginner in Bulgarian and Italian',
   languages: [
     { name: 'English', level: 'Full Professional', proficiency: 100 },
     { name: 'French', level: 'Full Professional', proficiency: 100 },

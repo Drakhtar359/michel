@@ -1,11 +1,6 @@
-import { ArrowUp, Printer } from 'lucide-react';
 import { PROFILE } from '../data/resume';
 
-interface FooterProps {
-  onDownloadPdf: () => void;
-}
-
-export function Footer({ onDownloadPdf }: FooterProps) {
+export function Footer() {
   return (
     <footer className="no-print bg-[var(--surface)]">
       <div className="mx-auto max-w-[1120px] px-6">
@@ -20,24 +15,17 @@ export function Footer({ onDownloadPdf }: FooterProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={onDownloadPdf}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
-            >
-              <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Print / Save PDF</span>
-            </button>
-
+          <p className="text-[12px] text-[var(--ink-muted)]">
+            Built by{' '}
             <a
-              href="#overview"
-              className="inline-flex items-center gap-1 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              href="https://mozuk.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#28ada4] transition-opacity hover:opacity-80"
             >
-              <span>Back to top</span>
-              <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} />
+              Mozuk
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </footer>

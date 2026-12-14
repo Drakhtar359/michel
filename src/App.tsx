@@ -112,10 +112,6 @@ export function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  const handleDownloadPdf = useCallback(() => {
-    window.print();
-  }, []);
-
   return (
     <div className="min-h-screen bg-[var(--surface)] text-[var(--ink)]">
       <a
@@ -128,7 +124,6 @@ export function App() {
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
-        onDownloadPdf={handleDownloadPdf}
         activeSection={activeSection}
         scrollProgress={scrollProgress}
       />
@@ -142,7 +137,7 @@ export function App() {
         <ContactSection onNotify={showToast} />
       </main>
 
-      <Footer onDownloadPdf={handleDownloadPdf} />
+      <Footer />
       <Toast message={toastMessage} />
     </div>
   );

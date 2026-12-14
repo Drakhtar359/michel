@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/resume';
 
 interface NavbarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onDownloadPdf: () => void;
   activeSection: string;
   scrollProgress: number;
 }
@@ -13,7 +12,6 @@ interface NavbarProps {
 export function Navbar({
   theme,
   onToggleTheme,
-  onDownloadPdf,
   activeSection,
   scrollProgress,
 }: NavbarProps) {
@@ -39,7 +37,7 @@ export function Navbar({
           {PROFILE.name}
         </a>
 
-        {/* Clean Single-Row Anchor Links (Zero Pills, Zero Boxes) */}
+        {/* Clean Single-Row Anchor Links */}
         <nav
           className="hidden items-center gap-6 lg:flex"
           aria-label="Primary navigation"
@@ -63,16 +61,7 @@ export function Navbar({
         </nav>
 
         {/* Minimal Right Actions */}
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={onDownloadPdf}
-            className="hidden cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors duration-200 hover:text-[var(--ink)] sm:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Download CV</span>
-          </button>
-
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -109,7 +98,7 @@ export function Navbar({
           mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="border-t border-[var(--hairline)] bg-[var(--surface)] px-6 py-5">
+        <div className="border-t border-[var(--hairline)] bg-[var(--surface)] px-6 py-4">
           <nav
             className="flex flex-col divide-y divide-[var(--hairline)]"
             aria-label="Mobile navigation"
@@ -132,19 +121,6 @@ export function Navbar({
               );
             })}
           </nav>
-          <div className="mt-4 pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onDownloadPdf();
-              }}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-xs font-medium text-[var(--accent-ink)]"
-            >
-              <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Download CV (PDF)</span>
-            </button>
-          </div>
         </div>
       </div>
 

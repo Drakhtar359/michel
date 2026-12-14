@@ -12,11 +12,7 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Typography Column */}
           <div className="lg:col-span-7">
-            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              {PROFILE.location} · {PROFILE.secondaryLocation}
-            </p>
-
-            <h1 className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-[var(--ink)] sm:text-6xl lg:text-[4.75rem] lg:leading-[1.02]">
+            <h1 className="text-5xl font-semibold tracking-[-0.045em] text-[var(--ink)] sm:text-6xl lg:text-[4.75rem] lg:leading-[1.02]">
               {PROFILE.name}
             </h1>
 
@@ -24,13 +20,11 @@ export function Hero() {
               {PROFILE.title}
             </p>
 
-            <p className="mt-3 text-sm text-[var(--ink-muted)] sm:text-[15px]">
-              Based in {PROFILE.location} · Secondary: {PROFILE.secondaryLocation}
-              <span className="mx-1.5" aria-hidden="true">
-                ·
-              </span>
-              {PROFILE.languagesSummary}
-            </p>
+            {/* Stacked Locations (No 'Based in', No 'Secondary:', No '(EU)', No Languages) */}
+            <div className="mt-4 space-y-0.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
+              <p>{PROFILE.location}</p>
+              <p>{PROFILE.secondaryLocation}</p>
+            </div>
 
             {/* Print-Only Inline Contact Line */}
             <div className="print-only mt-3 border-t border-b border-[var(--hairline)] py-1.5 font-mono text-[8.5pt] text-[var(--ink-secondary)]">
